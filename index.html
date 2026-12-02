@@ -1,0 +1,1818 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Catálogo Oficial 16 Páginas — SolLuna Medicina Natural (@SOLLUNATOME)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            crema: '#FBF8F3',
+            cremaOscuro: '#F2ECE0',
+            bosque: '#2E523F',
+            bosqueClaro: '#426F57',
+            taupe: '#8B7355',
+            taupeClaro: '#B6A288',
+            dorado: '#C5A059',
+            terracota: '#E06324',
+            terracotaSuave: '#F48A4E',
+            cafeOscuro: '#5A4318',
+            carbon: '#333333'
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Montserrat"', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background-color: #E8E1D5;
+      color: #333333;
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+    }
+
+    /* Hoja estilo editorial Canva tamaño Carta */
+    .canva-page {
+      width: 100%;
+      max-width: 816px;
+      min-height: 1020px;
+      margin: 0 auto;
+      background-color: #FBF8F3;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 18px 45px rgba(46, 82, 63, 0.14), 0 3px 10px rgba(0, 0, 0, 0.06);
+      border: 1px solid rgba(139, 115, 85, 0.24);
+      border-radius: 6px;
+      display: none;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .canva-page.active-page {
+      display: flex;
+    }
+
+    .all-pages-mode .canva-page {
+      display: flex;
+      margin-bottom: 28px;
+    }
+
+    .editorial-frame {
+      border: 1px solid rgba(139, 115, 85, 0.34);
+      border-radius: 16px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.62) 0%, rgba(242, 236, 224, 0.55) 100%);
+      position: relative;
+    }
+
+    .product-card {
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid rgba(139, 115, 85, 0.26);
+      border-radius: 16px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .product-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px rgba(46, 82, 63, 0.09);
+      border-color: rgba(197, 160, 89, 0.7);
+    }
+
+    /* Scrollbar del selector rápido de páginas */
+    .page-strip::-webkit-scrollbar {
+      height: 5px;
+    }
+    .page-strip::-webkit-scrollbar-thumb {
+      background: rgba(197, 160, 89, 0.6);
+      border-radius: 999px;
+    }
+  </style>
+</head>
+<body>
+  <!-- Barra superior de control -->
+  <header class="sticky top-0 z-40 bg-bosque text-crema shadow-lg border-b border-dorado/40">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2.5">
+      <!-- Identidad del catálogo -->
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-full bg-crema flex items-center justify-center border border-dorado shadow shrink-0" id="headerMiniLogo"></div>
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="font-serif text-base sm:text-lg font-bold tracking-wide text-crema leading-none">SolLuna Medicina Natural</span>
+            <span class="hidden md:inline-block text-[10px] px-2 py-0.5 rounded-full bg-dorado/20 text-dorado border border-dorado/40 font-semibold">@SOLLUNATOME</span>
+          </div>
+          <p class="text-[10.5px] text-crema/75 leading-tight mt-0.5">Catálogo Editorial 16 Páginas • Estilo Canva • Tomé, Chile</p>
+        </div>
+      </div>
+
+      <!-- Controles principales -->
+      <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+        <!-- Buscador en vivo -->
+        <div class="relative">
+          <i class="fas fa-search absolute left-2.5 top-1/2 -translate-y-1/2 text-crema/65 text-[10px]"></i>
+          <input
+            id="searchInput"
+            type="text"
+            placeholder="Buscar producto o activo..."
+            aria-label="Buscar producto o activo"
+            class="pl-7 pr-6 py-1 rounded-full bg-bosqueClaro border border-crema/25 text-xs text-crema placeholder-crema/60 focus:outline-none focus:border-dorado w-40 sm:w-48 transition"
+          />
+          <button
+            id="clearSearchBtn"
+            type="button"
+            class="hidden absolute right-2 top-1/2 -translate-y-1/2 text-crema/75 hover:text-white text-[10px]"
+            title="Limpiar búsqueda"
+          >
+            <i class="fas fa-times"></i>
+          </button>
+        </div>
+
+        <!-- Modo de vista: 1 página o 16 páginas -->
+        <div class="bg-bosqueClaro p-0.5 rounded-full flex items-center border border-crema/20 text-[11px]">
+          <button
+            id="btnSingleView"
+            type="button"
+            class="px-2.5 py-1 rounded-full bg-crema text-bosque font-semibold transition flex items-center gap-1"
+            title="Ver una página a la vez"
+          >
+            <i class="fas fa-file text-dorado"></i>
+            <span>Página</span>
+          </button>
+          <button
+            id="btnAllView"
+            type="button"
+            class="px-2.5 py-1 rounded-full text-crema/90 hover:text-white font-medium transition flex items-center gap-1"
+            title="Ver las 16 páginas en desplazamiento"
+          >
+            <i class="fas fa-layer-group"></i>
+            <span>16 Pág.</span>
+          </button>
+        </div>
+
+        <!-- Paginador anterior / siguiente -->
+        <div id="pagerBar" class="flex items-center gap-1 bg-bosqueClaro px-2 py-1 rounded-full border border-crema/20 text-xs">
+          <button
+            id="prevPageBtn"
+            type="button"
+            class="w-6 h-6 rounded-full hover:bg-crema/20 flex items-center justify-center transition"
+            title="Página anterior"
+          >
+            <i class="fas fa-chevron-left text-[10px]"></i>
+          </button>
+          <span id="pageCounterLabel" class="px-1.5 font-semibold text-crema whitespace-nowrap">Pág. 1 / 16</span>
+          <button
+            id="nextPageBtn"
+            type="button"
+            class="w-6 h-6 rounded-full hover:bg-crema/20 flex items-center justify-center transition"
+            title="Página siguiente"
+          >
+            <i class="fas fa-chevron-right text-[10px]"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Barra de resultados de búsqueda -->
+    <div id="searchResultsPanel" class="hidden bg-bosqueClaro border-t border-dorado/30 px-3 sm:px-6 py-2 text-xs text-crema">
+      <div id="searchResultsList" class="max-w-7xl mx-auto flex flex-wrap items-center gap-2"></div>
+    </div>
+
+    <!-- Selector rápido de las 16 páginas -->
+    <nav aria-label="Selector rápido de páginas" class="bg-cremaOscuro text-cafeOscuro border-t border-taupe/25 px-3 sm:px-6 py-1.5">
+      <div id="quickPageStrip" class="page-strip max-w-7xl mx-auto flex items-center gap-1.5 overflow-x-auto pb-0.5"></div>
+    </nav>
+  </header>
+
+  <!-- Área principal donde se montan las 16 páginas -->
+  <main id="workspaceMain" class="max-w-5xl mx-auto px-2.5 sm:px-6 py-5 sm:py-8">
+    <div id="pagesWrapper"></div>
+  </main>
+
+  <!-- Modal de ficha técnica y pedido por WhatsApp -->
+  <div id="productModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/55 backdrop-blur-[2px] p-4" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="bg-crema border-2 border-dorado/70 rounded-2xl max-w-lg w-full p-5 sm:p-6 shadow-2xl relative text-carbon">
+      <button
+        id="closeModalBtn"
+        type="button"
+        aria-label="Cerrar detalle del producto"
+        class="w-8 h-8 rounded-full bg-cremaOscuro hover:bg-taupe/20 text-cafeOscuro flex items-center justify-center absolute top-4 right-4 transition"
+      >
+        <i class="fas fa-times"></i>
+      </button>
+
+      <div class="flex items-start gap-4 mb-4 pr-8">
+        <div id="modalArtBox" class="w-16 h-20 shrink-0 rounded-xl bg-cremaOscuro border border-taupe/30 flex items-center justify-center p-1"></div>
+        <div>
+          <span id="modalSectionBadge" class="text-[10px] font-bold uppercase tracking-widest text-terracota block"></span>
+          <h3 id="modalTitle" class="font-serif text-2xl font-bold text-cafeOscuro leading-tight mt-0.5"></h3>
+          <div class="flex flex-wrap items-center gap-2 mt-1.5">
+            <span id="modalPrice" class="px-2.5 py-0.5 rounded-full bg-bosque text-crema text-xs font-bold"></span>
+            <span id="modalFormat" class="text-xs text-taupe font-medium"></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="space-y-3 text-xs sm:text-sm border-t border-taupe/25 pt-3.5">
+        <div>
+          <p class="text-[11px] font-bold uppercase tracking-wider text-bosque mb-0.5">Beneficios y Acción</p>
+          <p id="modalBenefit" class="text-carbon/90 leading-relaxed"></p>
+        </div>
+        <div>
+          <p class="text-[11px] font-bold uppercase tracking-wider text-bosque mb-0.5">Ingredientes y Activos Clave</p>
+          <p id="modalActives" class="text-carbon/85 leading-relaxed"></p>
+        </div>
+        <div>
+          <p class="text-[11px] font-bold uppercase tracking-wider text-bosque mb-0.5">Modo de Uso Sugerido</p>
+          <p id="modalUsage" class="text-carbon/85 leading-relaxed"></p>
+        </div>
+      </div>
+
+      <div class="mt-5 pt-3.5 border-t border-taupe/25 flex flex-wrap items-center justify-between gap-2">
+        <span class="text-[11px] text-taupe">
+          <i class="fas fa-location-dot text-terracota mr-1"></i> Tomé • Envíos por Starken
+        </span>
+        <a
+          id="modalWhatsappBtn"
+          href="#"
+          target="_blank"
+          rel="noopener"
+          class="px-4 py-2 rounded-full bg-bosque hover:bg-bosqueClaro text-crema text-xs font-bold transition flex items-center gap-2 shadow"
+        >
+          <i class="fab fa-whatsapp text-sm text-dorado"></i>
+          <span>Consultar / Pedir por WhatsApp</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      // Definición exacta de las 16 páginas solicitadas
+      const CATALOG_PAGES = [
+        {
+          page: 1,
+          shortLabel: "1. Portada",
+          type: "cover",
+          sectionTitle: "PORTADA"
+        },
+        {
+          page: 2,
+          shortLabel: "2. Cremas Faciales",
+          type: "products",
+          badge: "PÁGINA 2 • CUIDADO FACIAL",
+          title: "Cuidado Facial (Cremas)",
+          subtitle: "Emulsiones botánicas nutritivas, calmantes y regeneradoras para el rostro",
+          columns: 3,
+          products: [
+            {
+              id: "p2-1",
+              name: "Crema Toque de Luz",
+              format: "Pote 50 g aprox.",
+              price: "$8.000",
+              art: "jar_cream",
+              benefit: "Devuelve jugosidad, elasticidad y luminosidad natural al rostro día y noche sin sensación pesada.",
+              actives: "Aceite de almendras dulces, manteca de karité, cera de abejas, ácido hialurónico, aloe vera, glicerina y vitamina E.",
+              usage: "Aplicar sobre rostro y cuello limpios con suaves movimientos ascendentes mañana y noche."
+            },
+            {
+              id: "p2-2",
+              name: "Crema Anti-Rojeces Rosácea",
+              format: "Pote 50 g aprox.",
+              price: "$8.000",
+              art: "jar_soothing",
+              benefit: "Calma brotes de rosácea, enrojecimiento y ardor en pieles sensibles o reactivas.",
+              actives: "Hidrolato de manzanilla, aceite de caléndula, aceite de cannabis, jojoba, manteca de macadamia, niacinamida y ácido hialurónico.",
+              usage: "Aplicar una pequeña cantidad sobre el rostro limpio y seco con suaves toques mañana y noche."
+            },
+            {
+              id: "p2-3",
+              name: "Crema de Noche Luna Nueva",
+              format: "Pote 50 g aprox.",
+              price: "$12.000",
+              art: "jar_night",
+              benefit: "Regeneración celular nocturna, nutrición profunda, efecto tensor y apoyo despigmentante mientras descansas.",
+              actives: "Aceite de rosa mosqueta, aceite de arroz, hidrolato de manzanilla, elastina, ácido hialurónico, niacinamida e ylang ylang.",
+              usage: "Aplicar todas las noches como último paso de la rutina facial sobre rostro, cuello y escote."
+            }
+          ]
+        },
+        {
+          page: 3,
+          shortLabel: "3. Sérums Faciales",
+          type: "products",
+          badge: "PÁGINA 3 • CUIDADO FACIAL",
+          title: "Cuidado Facial (Sérums)",
+          subtitle: "Concentrados activos de alta penetración para equilibrio, firmeza y mirada fresca",
+          columns: 3,
+          products: [
+            {
+              id: "p3-1",
+              name: "Gotas de Sanación – Antiacné",
+              format: "Gotario 30 ml aprox.",
+              price: "$12.000",
+              art: "dropper_amber",
+              benefit: "Regula el sebo, combate brotes de acné, mejora la textura y previene marcas sin resecar.",
+              actives: "Zinc sebum, niacinamida, alantoína, ácido hialurónico, aloe vera, jojoba e hidrolatos de eucalipto, romero y ortiga.",
+              usage: "Aplicar 3 a 4 gotas sobre rostro y cuello limpios mañana y noche con suaves toques."
+            },
+            {
+              id: "p3-2",
+              name: "Gotas de Tiempo – Antiedad",
+              format: "Gotario 30 ml aprox.",
+              price: "$12.000",
+              art: "dropper_gold",
+              benefit: "Ayuda a atenuar líneas de expresión, aportar firmeza e hidratar en profundidad pieles maduras o cansadas.",
+              actives: "Ácido hialurónico, elastina, niacinamida, aceite de rosa mosqueta, jojoba, hidrolatos y vitamina E.",
+              usage: "Aplicar 3 a 4 gotas sobre rostro y cuello limpios mañana y noche antes de tu crema."
+            },
+            {
+              id: "p3-3",
+              name: "Sérum Contorno de Ojos",
+              format: "Frasco 15 ml aprox.",
+              price: "$6.000",
+              art: "rollon_eye",
+              benefit: "Descongestiona bolsas, atenúa ojeras y suaviza líneas finas alrededor de los ojos sin saturar.",
+              actives: "Ácido hialurónico, niacinamida, extractos descongestivos, hidrolatos calmantes, jojoba y vitamina E.",
+              usage: "Aplicar una microcantidad en el contorno orbital con suaves toques del dedo anular mañana y noche."
+            }
+          ]
+        },
+        {
+          page: 4,
+          shortLabel: "4. Hidrolatos",
+          type: "products",
+          badge: "PÁGINA 4 • TÓNICOS BOTÁNICOS",
+          title: "Hidrolatos y Tónicos Puros",
+          subtitle: "Aguas florales y destilados botánicos para tonificar, calmar y equilibrar la piel",
+          columns: 3,
+          products: [
+            {
+              id: "p4-1",
+              name: "Hidrolato de Rosas",
+              format: "Spray 100 ml aprox.",
+              price: "$7.000",
+              art: "spray_botanical",
+              benefit: "Tonifica, refresca y equilibra el pH de todo tipo de piel, dejando una sensación suave y aromática.",
+              actives: "Destilado puro de pétalos de rosa de alta calidad botánica.",
+              usage: "Pulverizar sobre rostro y cuello limpios mañana y noche o durante el día para refrescar."
+            },
+            {
+              id: "p4-2",
+              name: "Hidrolato de Manzanilla",
+              format: "Spray 100 ml aprox.",
+              price: "$7.000",
+              art: "spray_chamomile",
+              benefit: "Calma y descongestiona pieles sensibles, irritadas o con tendencia a enrojecimiento.",
+              actives: "Destilado puro de flores de manzanilla con acción calmante natural.",
+              usage: "Rociar directamente sobre la piel limpia o aplicar con compresas suaves en zonas sensibles."
+            },
+            {
+              id: "p4-3",
+              name: "Hidrolato Facial Antiacné",
+              format: "Spray 100 ml aprox.",
+              price: "$7.000",
+              art: "spray_acne",
+              benefit: "Purifica, matifica y ayuda a descongestionar poros en pieles mixtas, grasas o con tendencia a brotes.",
+              actives: "Hidrolatos de romero, eucalipto, ortiga y cola de caballo, con aceites esenciales de árbol del té y lavanda.",
+              usage: "Pulverizar a unos 15 cm sobre el rostro limpio antes de aplicar tu sérum o gel facial."
+            }
+          ]
+        },
+        {
+          page: 5,
+          shortLabel: "5. Capilar y Barba",
+          type: "products",
+          badge: "PÁGINA 5 • CABELLO Y BARBA",
+          title: "Cuidado Capilar y Barba",
+          subtitle: "Fórmulas botánicas para fortalecer la raíz, dar brillo y suavizar el vello facial",
+          columns: 2,
+          products: [
+            {
+              id: "p5-1",
+              name: "Hidrolato Anticaída Capilar",
+              format: "Spray 100 ml aprox.",
+              price: "$7.000",
+              art: "spray_hair",
+              benefit: "Fortalece desde la raíz, estimula el cuero cabelludo y ayuda a regular el exceso de grasa.",
+              actives: "Hidrolatos de raíz de ortiga, romero y cola de caballo; aceites esenciales de romero, limón, tomillo e ylang ylang.",
+              usage: "Pulverizar directamente sobre el cuero cabelludo limpio y masajear con las yemas de los dedos."
+            },
+            {
+              id: "p5-2",
+              name: "Óleo Estimulante Anticaída",
+              format: "Gotario 30 ml aprox.",
+              price: "$8.000",
+              art: "dropper_hair",
+              benefit: "Activa la microcirculación del cuero cabelludo, frena la caída y nutre la fibra capilar.",
+              actives: "Oleato de raíz de ortiga, coco fraccionado, aceite de ricino, aceite de palta, vitamina E y AEs de romero, cedro, menta y clavo.",
+              usage: "Aplicar unas gotas en el cuero cabelludo seco, masajear 5 minutos y dejar actuar al menos 30 min antes de lavar."
+            },
+            {
+              id: "p5-3",
+              name: "Jojoba Dorado Capilar/Facial",
+              format: "Gotario 30 ml aprox.",
+              price: "$8.000",
+              art: "dropper_jojoba",
+              benefit: "Controla el frizz, sella puntas y equilibra la hidratación del cabello o rostro con tacto sedoso.",
+              actives: "Aceite de jojoba dorado puro prensado en frío y vitamina E.",
+              usage: "Aplicar 2 a 3 gotas de medios a puntas en el cabello o unas gotas en rostro y cuero cabelludo."
+            },
+            {
+              id: "p5-4",
+              name: "Óleo para Barba",
+              format: "Gotario 30 ml aprox.",
+              price: "$9.000",
+              art: "dropper_beard",
+              benefit: "Suaviza la barba, hidrata la piel bajo el vello y previene la resequedad o picazón.",
+              actives: "Coco fraccionado, aceite de jojoba, palta, ricino, vitamina E y aceites esenciales de sándalo, pino silvestre y árbol del té.",
+              usage: "Frotar 3 a 5 gotas en las manos y distribuir sobre la barba limpia y la piel del rostro."
+            }
+          ]
+        },
+        {
+          page: 6,
+          shortLabel: "6. Jabones Suaves",
+          type: "products",
+          badge: "PÁGINA 6 • JABONES ARTESANALES",
+          title: "Jabones Artesanales (Línea Suavizante y Floral)",
+          subtitle: "Limpieza delicada, calmante y regeneradora para pieles sensibles o secas",
+          columns: 3,
+          products: [
+            {
+              id: "p6-1",
+              name: "Jabón de Avena",
+              format: "Pastilla 90 g aprox.",
+              price: "$3.500",
+              art: "soap_oat",
+              benefit: "Limpia con extrema suavidad, calma la piel sensible y aporta confort en pieles secas.",
+              actives: "Avena fina/coloidal, arcilla blanca (caolín), base vegetal/glicerina y vitamina E.",
+              usage: "Hacer espuma con agua, masajear suavemente sobre rostro o cuerpo y enjuagar."
+            },
+            {
+              id: "p6-2",
+              name: "Jabón de Rosas",
+              format: "Pastilla 90 g aprox.",
+              price: "$3.500",
+              art: "soap_rose",
+              benefit: "Aporta suavidad, hidratación y apoyo regenerador con un delicado aroma floral de rosas.",
+              actives: "Base de glicerina vegetal (95 g), aceite de rosa mosqueta (2 g), esencia de rosa (2 g), vitamina E (0.5 g) y mica rosa.",
+              usage: "Aplicar la espuma con masajes circulares suaves sobre piel húmeda y enjuagar con agua."
+            },
+            {
+              id: "p6-3",
+              name: "Jabón de Caléndula",
+              format: "Pastilla 90 g aprox.",
+              price: "$3.500",
+              art: "soap_calendula",
+              benefit: "Ideal para pieles delicadas, irritadas o agredidas que necesitan una limpieza calmante y protectora.",
+              actives: "Extracto/oleato de caléndula, base vegetal/glicerina suave y vitamina E.",
+              usage: "Lavar suavemente la zona deseada generando espuma y enjuagar con abundante agua."
+            }
+          ]
+        },
+        {
+          page: 7,
+          shortLabel: "7. Jabones Detox",
+          type: "products",
+          badge: "PÁGINA 7 • JABONES ARTESANALES",
+          title: "Jabones Artesanales (Línea Purificante y Detox)",
+          subtitle: "Limpieza profunda, control de grasa y exfoliación botánica refrescante",
+          columns: 3,
+          products: [
+            {
+              id: "p7-1",
+              name: "Jabón de Romero",
+              format: "Pastilla 90 g aprox.",
+              price: "$3.500",
+              art: "soap_rosemary",
+              benefit: "Tonifica y purifica pieles mixtas a grasas, entregando frescura herbal en la rutina diaria.",
+              actives: "Extracto y hojas de romero, aceite esencial de romero y base vegetal.",
+              usage: "Masajear sobre la piel húmeda de rostro o cuerpo y enjuagar bien."
+            },
+            {
+              id: "p7-2",
+              name: "Jabón Detox Carbón Activado",
+              format: "Pastilla 90 g aprox.",
+              price: "$5.000",
+              art: "soap_charcoal",
+              benefit: "Ayuda a absorber impurezas y exceso de sebo sin sulfatos agresivos, dejando la piel limpia y fresca.",
+              actives: "Carbón activado, zeolita natural, arcilla negra, arcilla roja y aceite esencial de árbol del té.",
+              usage: "Aplicar la espuma evitando el contorno de ojos, masajear suavemente y enjuagar."
+            },
+            {
+              id: "p7-3",
+              name: "Jabón Lufa, Menta y Aloe",
+              format: "Pastilla 95 g aprox.",
+              price: "$5.000",
+              art: "soap_loofah",
+              benefit: "Exfolia suavemente con lufa natural, refresca con menta y calma la piel con aloe vera.",
+              actives: "Fibra natural de lufa, gel de aloe vera, aceite esencial de menta piperita, glicerina y vitamina E.",
+              usage: "Deslizar sobre la piel húmeda del cuerpo en la ducha (2 a 3 veces por semana) y enjuagar."
+            }
+          ]
+        },
+        {
+          page: 8,
+          shortLabel: "8. Línea Urea",
+          type: "products",
+          badge: "PÁGINA 8 • CORPORAL Y PODOLOGÍA",
+          title: "Cuidado Corporal y Podología (Línea Urea)",
+          subtitle: "Hidratación queratolítica gradual para manos secas, asperezas y durezas en pies",
+          columns: 3,
+          products: [
+            {
+              id: "p8-1",
+              name: "Crema de Manos Urea 10%",
+              format: "Pote / tubo 50 g aprox.",
+              price: "$6.000",
+              art: "jar_urea10",
+              benefit: "Repara e hidrata manos resecas o castigadas por el frío y el lavado frecuente con suave efecto suavizante.",
+              actives: "Urea al 10%, manteca de macadamia, aceite de coco, aceite de maravilla, aloe vera, glicerina y vitamina E.",
+              usage: "Aplicar en manos limpias y secas masajeando hacia nudillos y cutículas según necesidad."
+            },
+            {
+              id: "p8-2",
+              name: "Crema Intensiva Urea 20%",
+              format: "50 g $6.000 • 200 g $18.000",
+              price: "$6.000 / 200 g $18.000",
+              art: "jar_urea20",
+              benefit: "Suaviza zonas muy secas o engrosadas como codos, rodillas y talones, reteniendo la humedad.",
+              actives: "Urea al 20%, manteca de karité, aceite de coco, aceite de maravilla, glicerina, vitamina E y esencia de coco.",
+              usage: "Aplicar sobre la zona limpia y seca (talones, codos, rodillas), de preferencia por la noche."
+            },
+            {
+              id: "p8-3",
+              name: "Crema Podológica Urea 30%",
+              format: "Pote 50 g aprox.",
+              price: "$7.000",
+              art: "jar_urea30",
+              benefit: "Tratamiento intensivo para callosidades marcadas y talones agrietados que requieren mayor suavizado.",
+              actives: "Urea al 30%, manteca de karité, aceite de coco, aceite de maravilla, glicerina, vitamina E y esencia de coco.",
+              usage: "Aplicar focalizadamente en callosidades y talones secos por la noche (opcional usar calcetines)."
+            }
+          ]
+        },
+        {
+          page: 9,
+          shortLabel: "9. Cuidado Diario",
+          type: "products",
+          badge: "PÁGINA 9 • RUTINA DIARIA",
+          title: "Esenciales de Cuidado Diario",
+          subtitle: "Básicos naturales para frescura axilar, nutrición labial y cuidado de pestañas y cejas",
+          columns: 2,
+          products: [
+            {
+              id: "p9-1",
+              name: "Dualidad Esencial",
+              format: "Frasco de 100ml",
+              price: "$15.000",
+              art: "esencial_dual",
+              benefit: "Aceite multipropósito de textura sedosa diseñado para remover suavemente el maquillaje y las impurezas del rostro sin agredir ni resecar, o para brindar un masaje corporal reconfortante que relaja la tensión muscular y nutre profundamente la piel.",
+              actives: "Oleatos de lavanda y manzanilla macerados en aceite de almendras dulces, aceite de maravilla, aceites esenciales puros de lavanda y de Ylang Ylang, y vitamina E.",
+              usage: "Como desmaquillante: Aplicar 3 a 5 gotas sobre el rostro seco o en un disco reutilizable, masajear suavemente en círculos para disolver el maquillaje y retirar con agua tibia o un paño húmedo. Como óleo de masaje corporal: Aplicar una pequeña cantidad sobre la zona deseada y masajear con movimientos firmes y envolventes para aliviar la tensión y dejar la piel suave y perfumada."
+            },
+            {
+              id: "p9-2",
+              name: "Desodorante Natural Aclarador",
+              format: "Pote 60 g aprox.",
+              price: "$5.000",
+              art: "jar_deodorant",
+              benefit: "Neutraliza el mal olor de forma natural y cuida la piel de las axilas ayudando a unificar su tono.",
+              actives: "Aceite de coco, maravilla, manteca de cacao, óxido de zinc, arcilla blanca, bicarbonato, zinc sebum y AEs.",
+              usage: "Tomar una pequeña cantidad con la yema del dedo y masajear sobre axilas limpias y secas."
+            },
+            {
+              id: "p9-3",
+              name: "Bálsamo Labial de Almendras",
+              format: "Envase 12 g aprox.",
+              price: "$3.000",
+              art: "balm_almond",
+              benefit: "Hidrata y suaviza los labios secos o agrietados con una textura cremosa y aroma suave a almendras.",
+              actives: "Aceite de almendras dulces, manteca de karité, aceite de ricino, cera de abejas, cera de soya y vitamina E.",
+              usage: "Aplicar sobre los labios limpios cuantas veces sea necesario durante el día y antes de dormir."
+            },
+            {
+              id: "p9-4",
+              name: "Bálsamo Labial de Cacao",
+              format: "Envase 12 g aprox.",
+              price: "$3.000",
+              art: "balm_cacao",
+              benefit: "Protege y nutre intensamente los labios frente al frío o resequedad con un cálido aroma a cacao.",
+              actives: "Manteca de cacao pura, aceite de almendras dulces, aceite de ricino, cera de abejas, cera de soya y vitamina E.",
+              usage: "Aplicar directamente sobre los labios las veces que desees mantenerlos suaves y protegidos."
+            },
+            {
+              id: "p9-5",
+              name: "Aceite de Ricino Pestañas y Cejas",
+              format: "Aplicador 10 ml aprox.",
+              price: "$4.000",
+              art: "wand_castor",
+              benefit: "Nutre y acondiciona pestañas y cejas para darles mejor apariencia, suavidad y resistencia.",
+              actives: "Aceite de ricino puro prensado en frío y vitamina E.",
+              usage: "Retirar el exceso del cepillo y aplicar suavemente sobre cejas y pestañas por la noche."
+            }
+          ]
+        },
+        {
+          page: 10,
+          shortLabel: "10. Pomadas Botiquín",
+          type: "products",
+          badge: "PÁGINA 10 • UNGÜENTOS NATURALES",
+          title: "Botiquín Natural (Pomadas)",
+          subtitle: "Bálsamos elaborados con oleatos macerados, ceras naturales y aceites esenciales",
+          columns: 3,
+          products: [
+            {
+              id: "p10-1",
+              name: "Pomada de Caléndula",
+              format: "Pote 50 g aprox.",
+              price: "$6.000",
+              art: "jar_calendula",
+              benefit: "Calma y reconforta pieles irritadas, resecas o sensibles con una textura suave de rápida absorción.",
+              actives: "Oleato de caléndula, cera de abejas, cera de soya, vitamina E y aceite esencial de bergamota.",
+              usage: "Aplicar una pequeña cantidad sobre la zona limpia con suaves masajes hasta su absorción."
+            },
+            {
+              id: "p10-2",
+              name: "Pomada Analgésica Cicatrizante",
+              format: "Pote 50 g aprox.",
+              price: "$6.000",
+              art: "jar_healing",
+              benefit: "Acompaña la regeneración de la piel y alivia molestias superficiales en roces o pequeñas heridas.",
+              actives: "Oleatos de lavanda, caléndula y mático, cera de abejas, cera de soya, vitamina E y AEs de geranio, lavanda y árbol del té.",
+              usage: "Aplicar una capa fina sobre la zona limpia 2 a 3 veces al día según necesidad."
+            },
+            {
+              id: "p10-3",
+              name: "Pomada Analgésica Antiinflamatoria",
+              format: "Pote 50 g aprox.",
+              price: "$6.000",
+              art: "jar_relief",
+              benefit: "Brinda sensación de alivio y confort en zonas musculares o articulares tensas o sobrecargadas.",
+              actives: "Oleatos de cannabis, ortiga y romero, ceras naturales y AEs de gaulteria, copaiba, alcanfor, menta piperita e incienso.",
+              usage: "Aplicar en la zona afectada y masajear de forma circular durante 3 a 5 minutos."
+            }
+          ]
+        },
+        {
+          page: 11,
+          shortLabel: "11. Pomadas y Pies",
+          type: "products",
+          badge: "PÁGINA 11 • ESPECIALIDADES",
+          title: "Pomadas Especializadas y Pies",
+          subtitle: "Fórmulas enfocadas en piernas cansadas, tensión muscular y cuidado de uñas y pies",
+          columns: 3,
+          products: [
+            {
+              id: "p11-1",
+              name: "Pomada Circulatoria Várices",
+              format: "Pote 50 g aprox.",
+              price: "$6.000",
+              art: "jar_circulation",
+              benefit: "Aporta frescura y alivio a piernas cansadas o con sensación de pesadez al final del día.",
+              actives: "Oleatos botánicos circulatorios y calmantes, aceite esencial de ciprés, menta piperita, ceras naturales y vitamina E.",
+              usage: "Masajear suavemente desde los tobillos hacia arriba 1 a 2 veces al día sin ejercer presión excesiva."
+            },
+            {
+              id: "p11-2",
+              name: "Pomada Calambres y Espasmos",
+              format: "Pote 50 g aprox.",
+              price: "$6.000",
+              art: "jar_cramps",
+              benefit: "Ayuda a relajar músculos contraídos o tensos tras actividad física o molestias nocturnas.",
+              actives: "Oleatos de árnica, romero, ortiga y caléndula, AEs de gaulteria, menta piperita y alcanfor, ceras y vitamina E.",
+              usage: "Aplicar sobre la zona muscular tensa y masajear suavemente hasta sentir confort."
+            },
+            {
+              id: "p11-3",
+              name: "Camina Saludable – Oleato Antihongos",
+              format: "Gotario 30 ml aprox.",
+              price: "$12.000",
+              art: "dropper_foot",
+              benefit: "Cuidado concentrado para uñas y piel de los pies propensa a hongos o humedad interdigital.",
+              actives: "Oleatos de orégano y tomillo, vitamina E y aceites esenciales de árbol del té, tomillo, orégano y eucalipto.",
+              usage: "Lavar y secar bien los pies; aplicar 1 a 2 gotas en la uña y bordes dos veces al día."
+            }
+          ]
+        },
+        {
+          page: 12,
+          shortLabel: "12. Oleatos Puros",
+          type: "products",
+          badge: "PÁGINA 12 • MACERADOS Y ACEITES",
+          title: "Aceites Puros y Oleatos Medicinales",
+          subtitle: "Extracciones botánicas concentradas y aceites vegetales puros de uso tradicional",
+          columns: 2,
+          products: [
+            {
+              id: "p12-1",
+              name: "Oleato de Cannabis Medicinal",
+              format: "Gotario 30 ml aprox.",
+              price: "$12.000",
+              art: "dropper_cannabis",
+              benefit: "Oleato macerado artesanalmente para apoyo en molestias físicas, tensión y bienestar general.",
+              actives: "Macerado de cannabis en aceite de oliva extra virgen prensado en frío y vitamina E.",
+              usage: "Uso tópico con masaje localizado o según pauta tradicional de consulta."
+            },
+            {
+              id: "p12-2",
+              name: "Oleato de Orégano Reforzado",
+              format: "Gotario 30 ml aprox.",
+              price: "$15.000",
+              art: "dropper_oregano",
+              benefit: "Fórmula concentrada de alta potencia botánica rica en compuestos fenólicos (carvacrol y timol).",
+              actives: "Macerado de orégano en aceite de oliva extra virgen reforzado con aceite esencial puro de orégano.",
+              usage: "Aplicar con precaución en zonas localizadas o seguir pautas de uso indicadas."
+            },
+            {
+              id: "p12-3",
+              name: "Aceite de Ricino Terapéutico",
+              format: "Frasco 30 ml aprox.",
+              price: "$6.000",
+              art: "bottle_castor",
+              benefit: "Aceite vegetal denso y nutritivo para masajes corporales, compresas y cuidado intensivo de la piel.",
+              actives: "100% Aceite de ricino prensado en frío rico en ácido ricinoleico.",
+              usage: "Aplicar en masajes suaves sobre la zona deseada o utilizar en compresas tibias."
+            },
+            {
+              id: "p12-4",
+              name: "Aceite de Coco Prensado en Frío",
+              format: "Pote 200 g aprox.",
+              price: "$6.500",
+              art: "jar_coconut",
+              benefit: "Aceite de coco puro sin refinar para nutrición de piel y cabello o uso culinario y tradicional.",
+              actives: "100% Aceite de coco extra virgen prensado en frío.",
+              usage: "Aplicar directamente en piel o cabello como hidratante o mascarilla, o usar según necesidad."
+            }
+          ]
+        },
+        {
+          page: 13,
+          shortLabel: "13. Propóleos",
+          type: "products",
+          badge: "PÁGINA 13 • DEFENSA INMUNOLÓGICA",
+          title: "Defensa Inmunológica (Propóleos)",
+          subtitle: "Extractos apícolas naturales para el cuidado de la garganta y el bienestar estacional",
+          columns: 2,
+          tipBox: {
+            title: "Tip de Uso & Sugerencia Kit Invierno",
+            text: "Combina el Propóleo Spray Bucal al 1% para llevar contigo y aliviar la garganta al instante con el Propóleo en Gotas al 4% diluido en agua tibia o infusión en épocas de frío o cambios de temperatura. (No usar en personas alérgicas a productos de la colmena)."
+          },
+          products: [
+            {
+              id: "p13-1",
+              name: "Propóleo en Gotas al 4%",
+              format: "Gotario 30 ml aprox.",
+              price: "$6.500",
+              art: "dropper_propolis",
+              benefit: "Extracto concentrado de propóleo ideal para acompañar las defensas naturales en temporadas frías.",
+              actives: "Extracto purificado de propóleo al 4% en vehículo hidroalcohólico.",
+              usage: "Diluir las gotas indicadas en un poco de agua tibia o infusión según rutina diaria."
+            },
+            {
+              id: "p13-2",
+              name: "Propóleo Spray Bucal al 1%",
+              format: "Spray 30 ml aprox.",
+              price: "$5.500",
+              art: "spray_propolis",
+              benefit: "Práctico formato en atomizador para refrescar y suavizar la garganta y cavidad bucal en cualquier momento.",
+              actives: "Extracto purificado de propóleo al 1% y base suavizante.",
+              usage: "Realizar 2 a 3 pulverizaciones directas hacia la garganta o zona bucal cuando lo requieras."
+            }
+          ]
+        },
+        {
+          page: 14,
+          shortLabel: "14. Aromaterapia",
+          type: "products",
+          badge: "PÁGINA 14 • ROLL-ON $10.000 C/U",
+          title: "Aromaterapia Terapéutica (Roll-On $10.000 c/u)",
+          subtitle: "Sinergias de aceites esenciales en formato roll-on portátil para acompañar tus emociones y rutina",
+          columns: 3,
+          products: [
+            {
+              id: "p14-1",
+              name: "Aromaterapia Calmante",
+              format: "Roll-On 10 ml • $10.000",
+              price: "$10.000",
+              art: "rollon_calm",
+              benefit: "Favorece la calma y la relajación en momentos de estrés, inquietud o antes del descanso.",
+              actives: "Aceite portador y sinergia de aceites esenciales relajantes (como lavanda y bergamota).",
+              usage: "Aplicar en muñecas, sienes o nuca e inhalar suavemente."
+            },
+            {
+              id: "p14-2",
+              name: "Aromaterapia Concentración",
+              format: "Roll-On 10 ml • $10.000",
+              price: "$10.000",
+              art: "rollon_focus",
+              benefit: "Acompaña el enfoque mental, la claridad y el estado de alerta durante el estudio o trabajo.",
+              actives: "Aceite portador y sinergia de aceites esenciales revitalizantes y herbales.",
+              usage: "Aplicar en puntos de pulso (muñecas o detrás de las orejas) antes de comenzar tu jornada."
+            },
+            {
+              id: "p14-3",
+              name: "Aromaterapia Migraña",
+              format: "Roll-On 10 ml • $10.000",
+              price: "$10.000",
+              art: "rollon_migraine",
+              benefit: "Entrega una sensación refrescante y reconfortante ante tensión en sienes o malestar de cabeza.",
+              actives: "Aceite portador y aceites esenciales refrescantes y equilibrantes.",
+              usage: "Deslizar suavemente en sienes (evitando los ojos) y nuca ante los primeros síntomas."
+            },
+            {
+              id: "p14-4",
+              name: "Aromaterapia Protección",
+              format: "Roll-On 10 ml • $10.000",
+              price: "$10.000",
+              art: "rollon_shield",
+              benefit: "Ideal para acompañar jornadas intensas, espacios concurridos o prácticas de autocuidado energético.",
+              actives: "Aceite portador y aceites esenciales herbales y amaderados de limpieza aromática.",
+              usage: "Aplicar en muñecas, plexo solar o nuca cuando desees sentir renovación y resguardo."
+            },
+            {
+              id: "p14-5",
+              name: "Aromaterapia Sistema Inmune",
+              format: "Roll-On 10 ml • $10.000",
+              price: "$10.000",
+              art: "rollon_immune",
+              benefit: "Mezcla aromática herbal y balsámica pensada para acompañar el bienestar en cambios de estación.",
+              actives: "Aceite portador y aceites esenciales de perfil balsámico y purificante.",
+              usage: "Aplicar en muñecas, pecho o planta de los pies según rutina de bienestar."
+            },
+            {
+              id: "p14-6",
+              name: "Aromaterapia de Insomnio",
+              format: "Roll-On 10 ml • $10.000",
+              price: "$10.000",
+              art:"rollon_insomnia",
+              benefit: "Sinergia aromática pensada para preparar el cuerpo y la mente antes de dormir. Ayuda a atenuar pensamientos recurrentes, disminuir el estrés acumulado durante el día y favorecer la conciliación de un sueño reparador y continuo.",
+              actives: "Aceite portador vegetal y aceites esenciales puros de incienso, menta y petitgrain.",
+              usage: "Aplicar el roll-on en los puntos de pulso (muñecas, sienes, detrás de las orejas y plantas de los pies) 15 a 30 minutos antes de acostarse. Inhalar profundamente 3 veces acercando las muñecas al rostro para potenciar el efecto aromático."
+
+            }
+          ]
+        },
+        {
+          page: 15,
+          shortLabel: "15. Aguas de Florida",
+          type: "products",
+          badge: "PÁGINA 15 • $7.000 C/U",
+          title: "Aguas de Florida ($7.000 c/u)",
+          subtitle: "Brumas aromáticas tradicionales para armonizar espacios, renovar energía y acompañar rituales",
+          columns: 3,
+          products: [
+            {
+              id: "p15-1",
+              name: "Agua de Florida Calmante (Lavanda)",
+              format: "Spray 100 ml • $7.000",
+              price: "$7.000",
+              art: "florida_calm",
+              benefit: "Aporta serenidad y un ambiente apacible con la suavidad floral de la lavanda.",
+              actives: "Agua aromática botánica con extractos y aceites esenciales de lavanda.",
+              usage: "Pulverizar en el ambiente, dormitorio o alrededor del espacio antes de descansar."
+            },
+            {
+              id: "p15-2",
+              name: "Agua de Florida Protección (Sándalo y Hierbas Sagradas)",
+              format: "Spray 100 ml • $7.000",
+              price: "$7.000",
+              art: "florida_shield",
+              benefit: "Ideal para limpiar energéticamente espacios y aportar una sensación de enraizamiento y resguardo.",
+              actives: "Preparado botánico con sándalo y hierbas aromáticas tradicionales.",
+              usage: "Rociar en habitaciones, consultas o espacios del hogar cuando desees renovar el ambiente."
+            },
+            {
+              id: "p15-3",
+              name: "Agua de Florida Energizante (Mandarina y Cítricos)",
+              format: "Spray 100 ml • $7.000",
+              price: "$7.000",
+              art: "florida_energy",
+              benefit: "Eleva la frescura y vitalidad del entorno con notas cítricas alegres de mandarina.",
+              actives: "Agua aromática botánica con aceites esenciales cítricos de mandarina y notas frescas.",
+              usage: "Pulverizar en espacios de trabajo, estudio o living para revitalizar el ambiente."
+            }
+          ]
+        },
+        {
+          page: 16,
+          shortLabel: "16. Cierre",
+          type: "closing",
+          sectionTitle: "NOSOTRAS Y CÓMO PEDIR"
+        }
+      ];
+
+      // Emblema oficial entrelazado SolLuna (inline SVG sin dependencias externas)
+      function renderSolLunaLogoSVG(sizeClasses = "w-44 h-40") {
+        return `
+          <svg class="${sizeClasses}" viewBox="0 0 230 205" role="img" aria-label="Logo SolLuna Medicina Natural">
+            <defs>
+              <path id="sollunaTopArc" d="M 30,74 A 88,68 0 0,1 200,74" />
+              <path id="sollunaBottomArc" d="M 36,150 A 88,60 0 0,0 194,150" />
+            </defs>
+
+            <!-- Estrellas / destellos dorados -->
+            <path d="M22,42 L24.2,48 L30.5,50.2 L24.2,52.4 L22,58.6 L19.8,52.4 L13.5,50.2 L19.8,48 Z" fill="#C5A059" opacity="0.9" />
+            <circle cx="206" cy="48" r="2.3" fill="#C5A059" opacity="0.85" />
+            <path d="M198,136 L199.6,140.2 L203.8,141.8 L199.6,143.4 L198,147.6 L196.4,143.4 L192.2,141.8 L196.4,140.2 Z" fill="#C5A059" opacity="0.9" />
+
+            <!-- Arco superior: Medicina -->
+            <text fill="#5A4318" font-family="'Cormorant Garamond', Georgia, serif" font-size="19" font-weight="600" letter-spacing="4.2">
+              <textPath href="#sollunaTopArc" startOffset="50%" text-anchor="middle">Medicina</textPath>
+            </text>
+
+            <!-- Círculos entrelazados en terracota y naranja -->
+            <circle cx="96" cy="100" r="54" fill="none" stroke="#E06324" stroke-width="3.8" />
+            <circle cx="136" cy="100" r="54" fill="none" stroke="#F48A4E" stroke-width="3.8" />
+
+            <!-- Letra S -->
+            <text x="75" y="126" text-anchor="middle" font-family="'Cormorant Garamond', Georgia, serif" font-size="88" font-weight="500" fill="#5A4318">S</text>
+
+            <!-- Sol amarillo central -->
+            <circle cx="105" cy="106" r="8.5" fill="#FFD94A" stroke="#5A4318" stroke-width="1.1" />
+
+            <!-- Letra L -->
+            <text x="128" y="140" text-anchor="middle" font-family="'Cormorant Garamond', Georgia, serif" font-size="88" font-weight="500" fill="#5A4318">L</text>
+
+            <!-- Media luna celeste -->
+            <path d="M132,109 A13,13 0 1,0 155,109 A11,11 0 1,1 132,109 Z" fill="#B4DCE2" />
+
+            <!-- Texto UNA -->
+            <text x="164" y="127" text-anchor="middle" font-family="'Cormorant Garamond', Georgia, serif" font-size="22" font-weight="600" letter-spacing="2.5" fill="#5A4318">UNA</text>
+
+            <!-- Arco inferior: Natural -->
+            <text fill="#5A4318" font-family="'Cormorant Garamond', Georgia, serif" font-size="19" font-weight="600" letter-spacing="4.5">
+              <textPath href="#sollunaBottomArc" startOffset="50%" text-anchor="middle">Natural</textPath>
+            </text>
+          </svg>
+        `;
+      }
+
+      // Escena ilustrativa por defecto del puesto artesanal en Tomé (inline SVG)
+      function renderDefaultBoothIllustrationSVG() {
+        return `
+          <svg viewBox="0 0 680 290" class="w-full h-full object-cover" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Exhibición artesanal de productos SolLuna Medicina Natural">
+            <defs>
+              <radialGradient id="sollunaMandalaGrad" cx="52%" cy="42%" r="48%">
+                <stop offset="0%" stop-color="#FFD94A" />
+                <stop offset="24%" stop-color="#E06324" />
+                <stop offset="52%" stop-color="#2E8B75" />
+                <stop offset="78%" stop-color="#8B3A62" />
+                <stop offset="100%" stop-color="#3B2745" />
+              </radialGradient>
+              <linearGradient id="sollunaWallGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#A68232" />
+                <stop offset="100%" stop-color="#6F5118" />
+              </linearGradient>
+              <linearGradient id="sollunaTableGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#FBF8F3" />
+                <stop offset="100%" stop-color="#E6DDD0" />
+              </linearGradient>
+            </defs>
+
+            <!-- Paredes y biombo lateral -->
+            <rect x="0" y="0" width="225" height="205" fill="url(#sollunaWallGrad)" />
+            <rect x="475" y="0" width="205" height="205" fill="#D5B88A" />
+            <g stroke="#9B7B4B" stroke-width="1" opacity="0.55">
+              <line x1="495" y1="0" x2="495" y2="205" />
+              <line x1="515" y1="0" x2="515" y2="205" />
+              <line x1="535" y1="0" x2="535" y2="205" />
+              <line x1="560" y1="0" x2="560" y2="205" />
+              <line x1="585" y1="0" x2="585" y2="205" />
+              <line x1="615" y1="0" x2="615" y2="205" />
+              <line x1="645" y1="0" x2="645" y2="205" />
+            </g>
+
+            <!-- Tapiz Mandala central -->
+            <rect x="215" y="0" width="265" height="205" fill="#281B30" />
+            <circle cx="348" cy="110" r="122" fill="url(#sollunaMandalaGrad)" opacity="0.94" />
+            <circle cx="348" cy="110" r="98" fill="none" stroke="#FFD94A" stroke-width="1.5" stroke-dasharray="6 4" />
+            <circle cx="348" cy="110" r="74" fill="none" stroke="#FBF8F3" stroke-width="1.2" stroke-dasharray="3 3" />
+            <circle cx="348" cy="110" r="48" fill="none" stroke="#FFD94A" stroke-width="1.6" />
+            <circle cx="348" cy="110" r="22" fill="#E06324" stroke="#FFD94A" stroke-width="1.4" />
+            <circle cx="348" cy="110" r="8" fill="#FFD94A" />
+
+            <!-- Banderines festivos -->
+            <path d="M475,44 Q570,74 675,26" fill="none" stroke="#5A4318" stroke-width="1.5" />
+            <polygon points="486,47 507,52 502,73 481,68" fill="#1E4D8C" />
+            <polygon points="515,53 537,57 533,78 511,74" fill="#2E7D32" />
+            <polygon points="546,57 568,58 566,79 544,78" fill="#C62828" />
+            <polygon points="578,57 600,55 601,76 579,78" fill="#F9A825" />
+            <polygon points="610,52 632,47 636,68 614,73" fill="#FBF8F3" />
+
+            <!-- Estantería de madera izquierda -->
+            <rect x="18" y="40" width="6" height="165" fill="#4A3219" />
+            <rect x="132" y="40" width="6" height="165" fill="#4A3219" />
+            <rect x="14" y="55" width="128" height="5" rx="2" fill="#5C3E21" />
+            <rect x="14" y="113" width="128" height="5" rx="2" fill="#5C3E21" />
+            <rect x="14" y="172" width="128" height="5" rx="2" fill="#5C3E21" />
+
+            <!-- Goteros y suculenta en estante superior -->
+            <g fill="#6B4423" stroke="#2A1B0E" stroke-width="0.8">
+              <rect x="26" y="35" width="11" height="20" rx="2" /><rect x="29" y="29" width="5" height="6" fill="#FBF8F3" />
+              <rect x="43" y="35" width="11" height="20" rx="2" /><rect x="46" y="29" width="5" height="6" fill="#FBF8F3" />
+              <rect x="60" y="35" width="11" height="20" rx="2" /><rect x="63" y="29" width="5" height="6" fill="#FBF8F3" />
+              <rect x="77" y="35" width="11" height="20" rx="2" /><rect x="80" y="29" width="5" height="6" fill="#FBF8F3" />
+            </g>
+            <rect x="102" y="39" width="22" height="16" rx="2" fill="#2E3B32" />
+            <path d="M106,39 C103,27 109,21 112,34 C114,19 120,21 118,35 C123,25 127,29 121,39 Z" fill="#6FA34B" />
+
+            <!-- Hidrolatos / sprays en estante medio -->
+            <g fill="#5A3718" stroke="#2A1B0E" stroke-width="0.8">
+              <rect x="24" y="83" width="14" height="30" rx="2.5" /><rect x="28" y="76" width="6" height="7" fill="#222" />
+              <rect x="44" y="83" width="14" height="30" rx="2.5" /><rect x="48" y="76" width="6" height="7" fill="#222" />
+              <rect x="64" y="83" width="14" height="30" rx="2.5" /><rect x="68" y="76" width="6" height="7" fill="#222" />
+              <rect x="84" y="83" width="14" height="30" rx="2.5" /><rect x="88" y="76" width="6" height="7" fill="#222" />
+              <rect x="104" y="83" width="14" height="30" rx="2.5" /><rect x="108" y="76" width="6" height="7" fill="#222" />
+            </g>
+
+            <!-- Cajas de madera -->
+            <rect x="152" y="154" width="60" height="35" rx="3" fill="#D8B684" stroke="#8B683A" stroke-width="1.2" />
+            <circle cx="182" cy="171" r="9" fill="none" stroke="#5A4318" stroke-width="1" />
+            <rect x="268" y="150" width="56" height="36" rx="3" fill="#D8B684" stroke="#8B683A" stroke-width="1.2" />
+
+            <!-- Mesa de exhibición -->
+            <rect x="0" y="192" width="680" height="98" fill="url(#sollunaTableGrad)" />
+            <line x1="0" y1="192" x2="680" y2="192" stroke="#C5A059" stroke-width="1.6" />
+            <ellipse cx="348" cy="242" rx="164" ry="42" fill="#D8C3A5" fill-opacity="0.45" stroke="#B69B74" stroke-width="1" stroke-dasharray="4 3" />
+
+            <!-- Emblema central de madera y exhibidor de roll-ons -->
+            <circle cx="348" cy="204" r="34" fill="#F3E5CE" stroke="#C5A059" stroke-width="2" />
+            <circle cx="342" cy="204" r="15" fill="none" stroke="#E06324" stroke-width="1.5" />
+            <circle cx="354" cy="204" r="15" fill="none" stroke="#F48A4E" stroke-width="1.5" />
+            <text x="348" y="209" text-anchor="middle" font-family="'Cormorant Garamond', Georgia, serif" font-size="16" font-weight="700" fill="#5A4318">SL</text>
+
+            <rect x="292" y="246" width="112" height="12" rx="2" fill="#C69753" stroke="#7A5624" stroke-width="1" />
+            <g stroke="#5A4318" stroke-width="0.7">
+              <rect x="301" y="224" width="9" height="22" rx="1.5" fill="#F6E3BA" /><rect x="301" y="219" width="9" height="5" fill="#2A211B" />
+              <rect x="318" y="224" width="9" height="22" rx="1.5" fill="#E8C7C8" /><rect x="318" y="219" width="9" height="5" fill="#2A211B" />
+              <rect x="335" y="224" width="9" height="22" rx="1.5" fill="#DCE8D5" /><rect x="335" y="219" width="9" height="5" fill="#2A211B" />
+              <rect x="352" y="224" width="9" height="22" rx="1.5" fill="#F6E3BA" /><rect x="352" y="219" width="9" height="5" fill="#2A211B" />
+              <rect x="369" y="224" width="9" height="22" rx="1.5" fill="#D5E2EB" /><rect x="369" y="219" width="9" height="5" fill="#2A211B" />
+              <rect x="386" y="224" width="9" height="22" rx="1.5" fill="#EFE4CE" /><rect x="386" y="219" width="9" height="5" fill="#2A211B" />
+            </g>
+
+            <!-- Jabones, cremas y pomadas -->
+            <circle cx="30" cy="242" r="14" fill="#E39D4C" stroke="#B57228" stroke-width="1" />
+            <rect x="50" y="236" width="26" height="18" rx="4" fill="#DCE0B8" stroke="#9AA172" stroke-width="1" />
+            <rect x="98" y="232" width="28" height="20" rx="4" fill="#4A3222" /><rect x="98" y="227" width="28" height="5" fill="#222" />
+            <rect x="130" y="235" width="28" height="20" rx="4" fill="#4A3222" /><rect x="130" y="230" width="28" height="5" fill="#222" />
+            <rect x="228" y="242" width="28" height="20" rx="4" fill="#FBF8F3" stroke="#8B7355" stroke-width="1" />
+            <rect x="260" y="245" width="28" height="20" rx="4" fill="#FBF8F3" stroke="#8B7355" stroke-width="1" />
+            <rect x="424" y="230" width="28" height="20" rx="4" fill="#4A3222" /><rect x="424" y="225" width="28" height="5" fill="#222" />
+            <rect x="458" y="250" width="28" height="20" rx="4" fill="#4A3222" /><rect x="458" y="245" width="28" height="5" fill="#222" />
+            <rect x="604" y="238" width="30" height="22" rx="4" fill="#F3E5CE" stroke="#5A4318" stroke-width="1.2" />
+            <rect x="638" y="244" width="28" height="20" rx="4" fill="#F3E5CE" stroke="#5A4318" stroke-width="1.2" />
+          </svg>
+        `;
+      }
+
+      // Ilustraciones compactas en SVG para envases de productos
+      function renderProductIllustrationSVG(artKey) {
+        const isDropper = artKey && artKey.startsWith("dropper");
+        const isSpray = artKey && artKey.startsWith("spray");
+        const isRollon = artKey && artKey.startsWith("rollon");
+        const isSoap = artKey && artKey.startsWith("soap");
+        const isBalm = artKey && artKey.startsWith("balm");
+        const isWand = artKey && artKey.startsWith("wand");
+
+        let fillAccent = "#2E523F";
+        if (artKey && (artKey.includes("rose") || artKey.includes("soothing") || artKey.includes("night") || artKey.includes("calm"))) {
+          fillAccent = "#C87D7B";
+        } else if (artKey && (artKey.includes("gold") || artKey.includes("jojoba") || artKey.includes("coconut") || artKey.includes("focus") || artKey.includes("energy"))) {
+          fillAccent = "#C5A059";
+        } else if (artKey && (artKey.includes("charcoal") || artKey.includes("acne") || artKey.includes("foot") || artKey.includes("shield"))) {
+          fillAccent = "#46584E";
+        } else if (artKey && (artKey.includes("relief") || artKey.includes("cramps") || artKey.includes("circulation") || artKey.includes("migraine"))) {
+          fillAccent = "#E06324";
+        }
+
+        if (isDropper) {
+          return `
+            <svg viewBox="0 0 64 76" class="w-12 h-14 mx-auto">
+              <rect x="26" y="6" width="12" height="10" rx="3" fill="#5A4318" />
+              <rect x="23" y="16" width="18" height="8" rx="2" fill="#2E523F" />
+              <rect x="17" y="24" width="30" height="44" rx="6" fill="#6E4726" stroke="#3D2612" stroke-width="1.4" />
+              <rect x="20" y="35" width="24" height="18" rx="2" fill="#FBF8F3" />
+              <circle cx="32" cy="44" r="4.5" fill="${fillAccent}" />
+            </svg>
+          `;
+        }
+
+        if (isSpray) {
+          return `
+            <svg viewBox="0 0 64 76" class="w-12 h-14 mx-auto">
+              <rect x="25" y="6" width="14" height="7" rx="1.5" fill="#5A4318" />
+              <path d="M39,9 L48,7 L48,13 L39,11 Z" fill="#8B7355" />
+              <rect x="24" y="13" width="16" height="8" rx="2" fill="#2E523F" />
+              <rect x="18" y="21" width="28" height="47" rx="5" fill="#7B5330" stroke="#3D2612" stroke-width="1.4" />
+              <rect x="21" y="33" width="22" height="20" rx="2" fill="#FBF8F3" />
+              <circle cx="32" cy="43" r="4" fill="${fillAccent}" />
+            </svg>
+          `;
+        }
+
+        if (isRollon) {
+          return `
+            <svg viewBox="0 0 64 76" class="w-12 h-14 mx-auto">
+              <rect x="24" y="8" width="16" height="11" rx="2.5" fill="#3B2A1E" />
+              <rect x="21" y="19" width="22" height="48" rx="5" fill="#7E5634" stroke="#3B2A1E" stroke-width="1.4" />
+              <rect x="23" y="31" width="18" height="22" rx="2" fill="#FBF8F3" />
+              <circle cx="32" cy="42" r="4.5" fill="${fillAccent}" />
+            </svg>
+          `;
+        }
+
+        if (isSoap) {
+          return `
+            <svg viewBox="0 0 72 68" class="w-14 h-12 mx-auto">
+              <polygon points="14,36 38,22 58,34 34,48" fill="${fillAccent}" stroke="#5A4318" stroke-width="1.3" />
+              <polygon points="14,36 34,48 34,57 14,45" fill="#8B7355" opacity="0.85" />
+              <polygon points="34,48 58,34 58,43 34,57" fill="#5A4318" opacity="0.85" />
+              <circle cx="36" cy="35" r="3" fill="#FBF8F3" opacity="0.85" />
+            </svg>
+          `;
+        }
+
+        if (isBalm || isWand) {
+          return `
+            <svg viewBox="0 0 64 76" class="w-12 h-14 mx-auto">
+              <rect x="25" y="8" width="14" height="10" rx="2.5" fill="#5A4318" />
+              <rect x="22" y="18" width="20" height="46" rx="6" fill="#F3EDE2" stroke="#8B7355" stroke-width="1.4" />
+              <rect x="24" y="32" width="16" height="16" rx="2" fill="${fillAccent}" opacity="0.85" />
+            </svg>
+          `;
+        }
+
+        // Pote de crema o pomada por defecto
+        return `
+          <svg viewBox="0 0 72 68" class="w-14 h-12 mx-auto">
+            <rect x="13" y="20" width="46" height="10" rx="4" fill="#5A4318" />
+            <rect x="16" y="30" width="40" height="26" rx="5" fill="#F3EDE2" stroke="#8B7355" stroke-width="1.4" />
+            <rect x="19" y="35" width="34" height="15" rx="2.5" fill="${fillAccent}" opacity="0.22" />
+            <circle cx="36" cy="42.5" r="4" fill="${fillAccent}" />
+          </svg>
+        `;
+      }
+
+      // Adorno botánico de esquina en SVG
+      function renderCornerBotanicalSVG(transformClass = "") {
+        return `
+          <svg class="pointer-events-none absolute ${transformClass === "" ? "top-2.5 left-2.5" : transformClass.includes("scale-x") && !transformClass.includes("scale-y") ? "top-2.5 right-2.5 scale-x-[-1]" : !transformClass.includes("scale-x") && transformClass.includes("scale-y") ? "bottom-2.5 left-2.5 scale-y-[-1]" : "bottom-2.5 right-2.5 scale-[-1]"} w-20 h-20 opacity-20 text-bosque z-0" viewBox="0 0 100 100" fill="none">
+            <path d="M8,92 C14,52 38,24 88,12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+            <path d="M24,66 C14,58 14,44 26,38 C32,48 30,58 24,66 Z" fill="currentColor" />
+            <path d="M44,44 C36,34 40,20 52,18 C56,28 52,38 44,44 Z" fill="currentColor" />
+            <path d="M36,56 C48,60 60,54 64,42 C52,40 42,46 36,56 Z" fill="currentColor" />
+            <circle cx="72" cy="24" r="3" fill="#C5A059" />
+          </svg>
+        `;
+      }
+
+      // Código QR estilizado para @SOLLUNATOME
+      function renderInstagramQRSVG() {
+        return `
+          <svg viewBox="0 0 48 48" class="w-14 h-14 fill-cafeOscuro" role="img" aria-label="Código QR Instagram @SOLLUNATOME">
+            <rect x="2" y="2" width="13" height="13" rx="2" />
+            <rect x="5" y="5" width="7" height="7" fill="#FBF8F3" />
+            <rect x="7" y="7" width="3" height="3" />
+
+            <rect x="33" y="2" width="13" height="13" rx="2" />
+            <rect x="36" y="5" width="7" height="7" fill="#FBF8F3" />
+            <rect x="38" y="7" width="3" height="3" />
+
+            <rect x="2" y="33" width="13" height="13" rx="2" />
+            <rect x="5" y="36" width="7" height="7" fill="#FBF8F3" />
+            <rect x="7" y="38" width="3" height="3" />
+
+            <rect x="19" y="3" width="3" height="4" />
+            <rect x="25" y="5" width="4" height="3" />
+            <rect x="18" y="10" width="5" height="3" />
+            <rect x="26" y="11" width="3" height="5" />
+
+            <rect x="3" y="19" width="4" height="4" />
+            <rect x="10" y="18" width="4" height="6" />
+            <rect x="18" y="18" width="10" height="10" rx="1.5" />
+            <rect x="21" y="21" width="4" height="4" fill="#FBF8F3" />
+
+            <rect x="33" y="19" width="5" height="3" />
+            <rect x="41" y="20" width="5" height="5" />
+            <rect x="34" y="26" width="4" height="4" />
+
+            <rect x="19" y="32" width="4" height="5" />
+            <rect x="26" y="34" width="5" height="4" />
+            <rect x="19" y="40" width="8" height="5" />
+            <rect x="33" y="34" width="5" height="5" />
+            <rect x="40" y="33" width="6" height="6" />
+            <rect x="34" y="41" width="12" height="4" />
+          </svg>
+        `;
+      }
+
+      // Renderizado de Página 1: Portada
+      function renderCoverPage()  {
+        return `
+          <section id="page-1" data-page="1" class="canva-page active-page p-6 sm:p-9">
+            ${renderCornerBotanicalSVG("")}
+            ${renderCornerBotanicalSVG("scale-x-[-1]")}
+            ${renderCornerBotanicalSVG("scale-y-[-1]")}
+            ${renderCornerBotanicalSVG("scale-[-1]")}
+
+            <!-- Encabezado de portada: Logo SolLuna + Lema Exacto -->
+            <div class="relative z-10 text-center flex flex-col items-center">
+              ${renderSolLunaLogoSVG("w-44 h-36 sm:w-52 sm:h-40")}
+
+              <p class="text-[11px] uppercase tracking-[0.22em] text-taupe font-semibold mt-1">
+                Cosmética y Medicina Natural • Tomé, Chile
+              </p>
+
+              <h1 class="font-serif text-xl sm:text-3xl font-bold text-cafeOscuro tracking-[0.04em] uppercase leading-snug max-w-2xl mt-1.5">
+                COSMÉTICA Y MEDICINA NATURAL,<br />
+                <span class="text-terracota">¡LA MAGIA ERES TÚ!</span>
+              </h1>
+            </div>
+
+            <!-- Imagen destacada de portada -->
+            <div class="relative z-10 my-4">
+              <div class="relative rounded-2xl overflow-hidden border-2 border-dorado/70 shadow-lg h-56 sm:h-64 bg-cremaOscuro">
+                ${`<img src="https://ppzdlawsjphuoewicyqq.supabase.co/storage/v1/object/sign/Imagenes%20Solluna%20(general)/Fondo%20solluna.jpeg?token=eyJraWQiOiI1YzEzMGI5NS03YTY3LTQxM2EtOGFiYS03OTIwMGVjNTAwNDkiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJJbWFnZW5lcyBTb2xsdW5hIChnZW5lcmFsKS9Gb25kbyBzb2xsdW5hLmpwZWciLCJzY29wZSI6ImRvd25sb2FkIiwiaWF0IjoxNzk1MDYxMDgxLCJleHAiOjE4MjY1OTcwODF9.UVUqB1okGWpYfzvf71wFn6awEKqfLj8jYQHUOnJJmug" alt="Fondo solluna" class="w-full h-full object-cover" />`}
+                <div class="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-transparent pointer-events-none"></div>
+
+                <div class="absolute bottom-3 left-3.5 right-3.5 flex flex-wrap items-end justify-between gap-2">
+                  <div class="bg-crema/95 px-3.5 py-1.5 rounded-xl border border-dorado/60 shadow">
+                    <span class="text-[9.5px] font-bold uppercase tracking-widest text-terracota block">Tomé, Región del Biobío</span>
+                    <span class="font-serif font-bold text-sm sm:text-base text-cafeOscuro">
+                      Exhibición Botánica • Oleatos, Cremas &amp; Aromaterapia
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Bloque inferior: QR @SOLLUNATOME + Acceso a secciones -->
+            <div class="relative z-10 grid grid-cols-1 sm:grid-cols-12 gap-3 items-stretch mb-2">
+              <div class="sm:col-span-5 editorial-frame p-3.5 flex items-center gap-3.5 bg-cremaOscuro/85">
+                <div class="w-16 h-16 shrink-0 rounded-xl bg-crema border border-taupe/40 p-1 flex items-center justify-center shadow-sm">
+                  ${renderInstagramQRSVG()}
+                </div>
+                <div>
+                  <span class="text-[9.5px] uppercase tracking-widest text-taupe font-semibold block">Escanea o síguenos</span>
+                  <p class="font-bold text-sm text-cafeOscuro tracking-wider mt-0.5">
+                    <i class="fab fa-instagram text-terracota mr-1"></i>@SOLLUNATOME
+                  </p>
+                  <p class="text-[10.5px] text-taupe leading-snug mt-0.5">
+                    Catálogo completo de 16 páginas • Pedidos directos
+                  </p>
+                </div>
+              </div>
+
+              <div class="sm:col-span-7 editorial-frame p-3.5 flex flex-col justify-between">
+                <div>
+                  <p class="text-[10px] font-bold uppercase tracking-widest text-bosque">
+                    <i class="fas fa-leaf text-terracota mr-1"></i> Recorrido del Catálogo
+                  </p>
+                  <p class="text-xs text-carbon/85 mt-1 leading-relaxed">
+                    Explora 14 categorías especializadas (páginas 2 a 15) y revisa envíos a todo Chile en la página 16.
+                  </p>
+                </div>
+                <div class="flex flex-wrap items-center gap-2 mt-2.5">
+                  <button
+                    type="button"
+                    onclick="window.__sollunaApp.goToPage(2)"
+                    class="px-3.5 py-1.5 rounded-full bg-bosque hover:bg-bosqueClaro text-crema text-xs font-semibold transition"
+                  >
+                    Comenzar catálogo →
+                  </button>
+                  <button
+                    type="button"
+                    onclick="window.__sollunaApp.goToPage(16)"
+                    class="px-3.5 py-1.5 rounded-full bg-crema hover:bg-cremaOscuro text-cafeOscuro border border-taupe/40 text-xs font-medium transition"
+                  >
+                    Cómo pedir y envíos
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Pie de portada -->
+            <footer class="relative z-10 pt-2.5 border-t border-taupe/25 flex flex-wrap items-center justify-between gap-2 text-[11px] text-taupe">
+              <span><i class="fas fa-location-dot text-terracota mr-1"></i>Tomé, Biobío, Chile</span>
+              <span class="font-bold text-cafeOscuro">@SOLLUNATOME</span>
+              <span>Página 1 de 16</span>
+            </footer>
+          </section>
+        `;
+      }
+
+      // Renderizado de páginas de productos (Páginas 2 a 15)
+      function renderProductsPage(pageObj) {
+        const colsClass =
+          pageObj.columns === 2
+            ? "grid-cols-1 sm:grid-cols-2 gap-3.5"
+            : "grid-cols-1 sm:grid-cols-3 gap-3";
+
+        const cardsHtml = pageObj.products
+          .map(
+            (prod) => `
+              <article
+                class="product-card p-3.5 flex flex-col justify-between"
+                data-product-id="${prod.id}"
+                data-page="${pageObj.page}"
+              >
+                <div>
+                  <div class="rounded-xl bg-cremaOscuro/80 border border-taupe/20 py-2.5 px-2 mb-2.5">
+                    ${renderProductIllustrationSVG(prod.art)}
+                  </div>
+
+                  <div class="flex items-start justify-between gap-2">
+                    <h3 class="font-serif text-lg font-bold text-cafeOscuro leading-snug">
+                      ${prod.name}
+                    </h3>
+                  </div>
+
+                  <div class="flex flex-wrap items-center justify-between gap-1.5 mt-1 mb-2">
+                    <span class="text-[11px] text-taupe font-medium">${prod.format}</span>
+                    <span class="px-2.5 py-0.5 rounded-full bg-bosque text-crema text-xs font-bold tracking-wide">
+                      ${prod.price}
+                    </span>
+                  </div>
+
+                  <p class="text-xs text-carbon/90 leading-relaxed mb-2">
+                    ${prod.benefit}
+                  </p>
+
+                  <p class="text-[10.5px] text-taupe leading-snug border-t border-taupe/15 pt-1.5">
+                    <strong class="text-cafeOscuro font-semibold">Activos:</strong> ${prod.actives}
+                  </p>
+                </div>
+
+                <div class="mt-3 pt-2 border-t border-taupe/15 flex items-center justify-between">
+                  <button
+                    type="button"
+                    onclick="window.__sollunaApp.openProductModal('${pageObj.page}', '${prod.id}')"
+                    class="text-[11px] font-semibold text-bosque hover:text-terracota transition flex items-center gap-1"
+                  >
+                    <i class="fas fa-circle-info"></i>
+                    <span>Modo de uso y ficha</span>
+                  </button>
+                  <a
+                    href="https://wa.me/56957592311?text=${encodeURIComponent(`Hola SolLuna (@SOLLUNATOME), quiero consultar por: ${prod.name} (${prod.price})`)}"
+                    target="_blank"
+                    rel="noopener"
+                    class="text-[11px] font-bold text-terracota hover:underline flex items-center gap-1"
+                  >
+                    <span>Pedir</span>
+                    <i class="fas fa-arrow-up-right-from-square text-[9px]"></i>
+                  </a>
+                </div>
+              </article>
+            `
+          )
+          .join("");
+
+        const tipHtml = pageObj.tipBox
+          ? `
+              <div class="mt-3.5 editorial-frame p-3.5 bg-cremaOscuro/90 border-dorado/50">
+                <p class="text-xs font-bold text-cafeOscuro flex items-center gap-1.5">
+                  <i class="fas fa-snowflake text-terracota"></i>
+                  <span>${pageObj.tipBox.title}</span>
+                </p>
+                <p class="text-xs text-carbon/85 leading-relaxed mt-1">
+                  ${pageObj.tipBox.text}
+                </p>
+              </div>
+            `
+          : "";
+
+        return `
+          <section id="page-${pageObj.page}" data-page="${pageObj.page}" class="canva-page p-6 sm:p-8">
+            ${renderCornerBotanicalSVG("")}
+            ${renderCornerBotanicalSVG("scale-x-[-1]")}
+            ${renderCornerBotanicalSVG("scale-y-[-1]")}
+            ${renderCornerBotanicalSVG("scale-[-1]")}
+
+            <div class="relative z-10">
+              <!-- Cabecera de sección -->
+              <div class="border-b border-taupe/30 pb-3 mb-4 flex flex-wrap items-end justify-between gap-2">
+                <div>
+                  <span class="text-[10px] font-bold uppercase tracking-[0.18em] text-terracota block">
+                    ${pageObj.badge}
+                  </span>
+                  <h2 class="font-serif text-2xl sm:text-3xl font-bold text-cafeOscuro leading-tight mt-0.5">
+                    ${pageObj.title}
+                  </h2>
+                  <p class="text-xs text-taupe mt-0.5">
+                    ${pageObj.subtitle}
+                  </p>
+                </div>
+                <div class="text-right">
+                  <span class="text-[11px] font-semibold text-bosque bg-cremaOscuro px-3 py-1 rounded-full border border-taupe/30">
+                    @SOLLUNATOME
+                  </span>
+                </div>
+              </div>
+
+              <!-- Cuadrícula de productos -->
+              <div class="grid ${colsClass}">
+                ${cardsHtml}
+              </div>
+
+              ${tipHtml}
+            </div>
+
+            <!-- Pie de página -->
+            <footer class="relative z-10 pt-3 mt-4 border-t border-taupe/25 flex flex-wrap items-center justify-between gap-2 text-[11px] text-taupe">
+              <span>SolLuna Medicina Natural • Tomé, Chile</span>
+              <span class="font-semibold text-cafeOscuro">@SOLLUNATOME</span>
+              <span>Página ${pageObj.page} de 16</span>
+            </footer>
+          </section>
+        `;
+      }
+
+      // Renderizado de Página 16: Cierre ("Nosotras" y Cómo Pedir)
+      function renderClosingPage() {
+        return `
+          <section id="page-16" data-page="16" class="canva-page p-6 sm:p-9">
+            ${renderCornerBotanicalSVG("")}
+            ${renderCornerBotanicalSVG("scale-x-[-1]")}
+            ${renderCornerBotanicalSVG("scale-y-[-1]")}
+            ${renderCornerBotanicalSVG("scale-[-1]")}
+
+            <div class="relative z-10 flex flex-col items-center text-center">
+              ${renderSolLunaLogoSVG("w-36 h-32")}
+              <span class="text-[10px] font-bold uppercase tracking-[0.2em] text-terracota mt-1">
+                PÁGINA 16 • CIERRE
+              </span>
+              <h2 class="font-serif text-3xl font-bold text-cafeOscuro mt-0.5">
+                Nosotras y Cómo Pedir
+              </h2>
+              <p class="font-serif italic text-lg text-bosque mt-0.5">
+                “Cosmética y Medicina Natural, ¡la magia eres tú!”
+              </p>
+            </div>
+
+            <div class="relative z-10 grid grid-cols-1 sm:grid-cols-2 gap-4 my-4">
+              <!-- Historia breve en Tomé -->
+              <div class="editorial-frame p-4 sm:p-5">
+                <h3 class="font-serif text-xl font-bold text-cafeOscuro flex items-center gap-2 mb-2">
+                  <i class="fas fa-seedling text-bosque text-sm"></i>
+                  <span>Nuestra Historia en Tomé</span>
+                </h3>
+                <p class="text-xs sm:text-sm text-carbon/90 leading-relaxed mb-2.5">
+                  En <strong>SolLuna Medicina Natural</strong> creamos fitocosmética artesanal y preparados botánicos en <strong>Tomé, Región del Biobío</strong>, uniendo el respeto por las plantas, los oleatos macerados, los hidrolatos y los aceites esenciales con un cuidado cercano y consciente.
+                </p>
+                <p class="text-xs text-taupe leading-relaxed">
+                  Cada fórmula nace con dedicación para acompañar rutinas cotidianas de bienestar, cuidado de la piel, alivio natural y armonía.
+                </p>
+              </div>
+
+              <!-- Envíos Starken y contacto -->
+              <div class="editorial-frame p-4 sm:p-5 flex flex-col justify-between">
+                <div>
+                  <h3 class="font-serif text-xl font-bold text-cafeOscuro flex items-center gap-2 mb-2">
+                    <i class="fas fa-truck-fast text-terracota text-sm"></i>
+                    <span>Envíos y Contacto</span>
+                  </h3>
+                  <ul class="space-y-2 text-xs sm:text-sm text-carbon/90">
+                    <li class="flex items-start gap-2">
+                      <i class="fas fa-location-dot text-terracota mt-1 shrink-0"></i>
+                      <span><strong>Origen:</strong> Tomé, Región del Biobío, Chile (entregas locales y despachos).</span>
+                    </li>
+                    <li class="flex items-start gap-2">
+                      <i class="fas fa-box text-bosque mt-1 shrink-0"></i>
+                      <span><strong>Envíos a todo Chile:</strong> Despachos por <strong>Starken</strong> (a sucursal o domicilio según disponibilidad).</span>
+                    </li>
+                    <li class="flex items-start gap-2">
+                      <i class="fab fa-instagram text-terracota mt-1 shrink-0"></i>
+                      <span><strong>Instagram:</strong> @SOLLUNATOME</span>
+                    </li>
+                  </ul>
+                </div>
+
+                <div class="mt-4 pt-3 border-t border-taupe/20 flex flex-wrap items-center gap-2">
+                  <a
+                    href="https://wa.me/56957592311?text=${encodeURIComponent("Hola SolLuna Medicina Natural (@SOLLUNATOME), me gustaría hacer un pedido y consultar por envío por Starken.")}"
+                    target="_blank"
+                    rel="noopener"
+                    class="px-4 py-2 rounded-full bg-bosque hover:bg-bosqueClaro text-crema text-xs font-bold transition flex items-center gap-2 shadow"
+                  >
+                    <i class="fab fa-whatsapp text-dorado"></i>
+                    <span>Hacer pedido por WhatsApp</span>
+                  </a>
+                  <a
+                    href="https://instagram.com/sollunatome"
+                    target="_blank"
+                    rel="noopener"
+                    class="px-3.5 py-2 rounded-full bg-crema hover:bg-cremaOscuro text-cafeOscuro border border-taupe/40 text-xs font-semibold transition flex items-center gap-1.5"
+                  >
+                    <i class="fab fa-instagram text-terracota"></i>
+                    <span>@SOLLUNATOME</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Recuadro de pasos para pedir -->
+            <div class="relative z-10 editorial-frame p-4 bg-cremaOscuro/85">
+              <p class="text-[11px] font-bold uppercase tracking-widest text-bosque mb-2">
+                ¿Cómo realizar tu pedido?
+              </p>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs text-carbon/90">
+                <div class="bg-crema/90 rounded-xl p-2.5 border border-taupe/20">
+                  <strong class="text-terracota">1. Elige tus productos:</strong> Revisa las categorías de la página 2 a la 15 y anota formatos o cantidades.
+                </div>
+                <div class="bg-crema/90 rounded-xl p-2.5 border border-taupe/20">
+                  <strong class="text-terracota">2. Escríbenos:</strong> Contáctanos por WhatsApp o Instagram <strong>@SOLLUNATOME</strong> para confirmar disponibilidad.
+                </div>
+                <div class="bg-crema/90 rounded-xl p-2.5 border border-taupe/20">
+                  <strong class="text-terracota">3. Recibe tu pedido:</strong> Retiro/entrega en Tomé o envío seguro por <strong>Starken</strong> a todo Chile.
+                </div>
+              </div>
+            </div>
+
+            <!-- Pie final -->
+            <footer class="relative z-10 pt-3 mt-4 border-t border-taupe/25 flex flex-wrap items-center justify-between gap-2 text-[11px] text-taupe">
+              <span>SolLuna Medicina Natural • Tomé, Chile</span>
+              <span class="font-bold text-cafeOscuro">@SOLLUNATOME</span>
+              <span>Página 16 de 16</span>
+            </footer>
+          </section>
+        `;
+      }
+
+      // Controlador principal de la aplicación
+      const appState = {
+        currentPage: 1,
+        allPagesMode: false
+      };
+
+      function renderQuickPageStrip() {
+        const strip = document.getElementById("quickPageStrip");
+        if (!strip) return;
+        strip.innerHTML = CATALOG_PAGES.map((p) => {
+          const isCurrent = !appState.allPagesMode && appState.currentPage === p.page;
+          return `
+            <button
+              type="button"
+              data-jump-page="${p.page}"
+              class="px-2.5 py-1 rounded-full text-[11px] whitespace-nowrap transition border ${
+                isCurrent
+                  ? "bg-bosque text-crema border-bosque font-semibold shadow-sm"
+                  : "bg-crema text-cafeOscuro border-taupe/30 hover:border-dorado font-medium"
+              }"
+            >
+              ${p.shortLabel}
+            </button>
+          `;
+        }).join("");
+
+        strip.querySelectorAll("[data-jump-page]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const target = parseInt(btn.getAttribute("data-jump-page"), 10);
+            goToPage(target);
+          });
+        });
+      }
+
+      function renderAllPages() {
+        const wrapper = document.getElementById("pagesWrapper");
+        if (!wrapper) return;
+
+        const htmlParts = CATALOG_PAGES.map((pageObj) => {
+          if (pageObj.type === "cover") {
+            return renderCoverPage();
+          }
+          if (pageObj.type === "closing") {
+            return renderClosingPage();
+          }
+          return renderProductsPage(pageObj);
+        });
+
+        wrapper.innerHTML = htmlParts.join("");
+        updatePageVisibility();
+      }
+
+      function updatePageVisibility() {
+        const wrapper = document.getElementById("pagesWrapper");
+        const pagerBar = document.getElementById("pagerBar");
+        const counterLabel = document.getElementById("pageCounterLabel");
+        const btnSingleView = document.getElementById("btnSingleView");
+        const btnAllView = document.getElementById("btnAllView");
+
+        if (!wrapper) return;
+
+        if (appState.allPagesMode) {
+          wrapper.classList.add("all-pages-mode");
+          if (pagerBar) pagerBar.classList.add("hidden");
+          if (btnAllView) {
+            btnAllView.className = "px-2.5 py-1 rounded-full bg-crema text-bosque font-semibold transition flex items-center gap-1";
+          }
+          if (btnSingleView) {
+            btnSingleView.className = "px-2.5 py-1 rounded-full text-crema/90 hover:text-white font-medium transition flex items-center gap-1";
+          }
+        } else {
+          wrapper.classList.remove("all-pages-mode");
+          if (pagerBar) pagerBar.classList.remove("hidden");
+          if (btnSingleView) {
+            btnSingleView.className = "px-2.5 py-1 rounded-full bg-crema text-bosque font-semibold transition flex items-center gap-1";
+          }
+          if (btnAllView) {
+            btnAllView.className = "px-2.5 py-1 rounded-full text-crema/90 hover:text-white font-medium transition flex items-center gap-1";
+          }
+
+          wrapper.querySelectorAll(".canva-page").forEach((sec) => {
+            const pNum = parseInt(sec.getAttribute("data-page"), 10);
+            sec.classList.toggle("active-page", pNum === appState.currentPage);
+          });
+        }
+
+        if (counterLabel) {
+          counterLabel.textContent = `Pág. ${appState.currentPage} / 16`;
+        }
+        renderQuickPageStrip();
+      }
+
+      function goToPage(pageNumber) {
+        const clamped = Math.max(1, Math.min(16, pageNumber));
+        appState.currentPage = clamped;
+
+        if (appState.allPagesMode) {
+          updatePageVisibility();
+          const targetEl = document.getElementById(`page-${clamped}`);
+          if (targetEl) {
+            targetEl.scrollIntoView({ behavior: "smooth", block: "start" });
+          }
+        } else {
+          updatePageVisibility();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+      }
+
+      function openProductModal(pageNum, productId) {
+        const pageObj = CATALOG_PAGES.find((p) => String(p.page) === String(pageNum));
+        if (!pageObj || !pageObj.products) return;
+        const prod = pageObj.products.find((item) => item.id === productId);
+        if (!prod) return;
+
+        document.getElementById("modalArtBox").innerHTML = renderProductIllustrationSVG(prod.art);
+        document.getElementById("modalSectionBadge").textContent = pageObj.title;
+        document.getElementById("modalTitle").textContent = prod.name;
+        document.getElementById("modalPrice").textContent = prod.price;
+        document.getElementById("modalFormat").textContent = prod.format;
+        document.getElementById("modalBenefit").textContent = prod.benefit;
+        document.getElementById("modalActives").textContent = prod.actives;
+        document.getElementById("modalUsage").textContent = prod.usage;
+
+        const waMsg = encodeURIComponent(
+          `Hola SolLuna Medicina Natural (@SOLLUNATOME) 🌿, me gustaría consultar por: *${prod.name}* (${prod.price}).`
+        );
+        document.getElementById("modalWhatsappBtn").href = `https://wa.me/56957592311?text=${waMsg}`;
+
+        const modal = document.getElementById("productModal");
+        modal.classList.remove("hidden");
+        modal.classList.add("flex");
+      }
+
+      function closeProductModal() {
+        const modal = document.getElementById("productModal");
+        modal.classList.add("hidden");
+        modal.classList.remove("flex");
+      }
+
+      function runSearchFilter(queryText) {
+        const panel = document.getElementById("searchResultsPanel");
+        const list = document.getElementById("searchResultsList");
+        const clearBtn = document.getElementById("clearSearchBtn");
+        const q = queryText.trim().toLowerCase();
+
+        if (!q) {
+          panel.classList.add("hidden");
+          clearBtn.classList.add("hidden");
+          return;
+        }
+
+        clearBtn.classList.remove("hidden");
+        const results = [];
+
+        CATALOG_PAGES.forEach((p) => {
+          if (!p.products) return;
+          p.products.forEach((prod) => {
+            const combined = `${prod.name} ${prod.benefit} ${prod.actives} ${p.title}`.toLowerCase();
+            if (combined.includes(q)) {
+              results.push({ page: p.page, prod });
+            }
+          });
+        });
+
+        panel.classList.remove("hidden");
+
+        if (results.length === 0) {
+          list.innerHTML = `<span class="text-crema/85">Sin resultados para "<strong>${queryText}</strong>".</span>`;
+          return;
+        }
+
+        list.innerHTML =
+          `<span class="text-dorado font-semibold">Resultados (${results.length}):</span>` +
+          results
+            .slice(0, 10)
+            .map(
+              (r) => `
+                <button
+                  type="button"
+                  data-result-page="${r.page}"
+                  class="px-2.5 py-0.5 rounded-full bg-crema text-bosque hover:bg-dorado hover:text-bosque text-[11px] font-medium transition"
+                >
+                  ${r.prod.name} <span class="opacity-70">(Pág. ${r.page})</span>
+                </button>
+              `
+            )
+            .join("");
+
+        list.querySelectorAll("[data-result-page]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const targetPage = parseInt(btn.getAttribute("data-result-page"), 10);
+            goToPage(targetPage);
+          });
+        });
+      }
+
+      function initApp() {
+        // Mini logo en barra superior
+        const miniLogo = document.getElementById("headerMiniLogo");
+        if (miniLogo) {
+          miniLogo.innerHTML = renderSolLunaLogoSVG("w-8 h-8");
+        }
+
+        renderAllPages();
+
+        // Navegación
+        document.getElementById("prevPageBtn").addEventListener("click", () => {
+          goToPage(appState.currentPage - 1);
+        });
+
+        document.getElementById("nextPageBtn").addEventListener("click", () => {
+          goToPage(appState.currentPage + 1);
+        });
+
+        document.getElementById("btnSingleView").addEventListener("click", () => {
+          appState.allPagesMode = false;
+          updatePageVisibility();
+        });
+
+        document.getElementById("btnAllView").addEventListener("click", () => {
+          appState.allPagesMode = true;
+          updatePageVisibility();
+        });
+
+        // Búsqueda
+        const searchInput = document.getElementById("searchInput");
+        const clearSearchBtn = document.getElementById("clearSearchBtn");
+        searchInput.addEventListener("input", (e) => runSearchFilter(e.target.value));
+        clearSearchBtn.addEventListener("click", () => {
+          searchInput.value = "";
+          runSearchFilter("");
+        });
+
+        // Modal
+        document.getElementById("closeModalBtn").addEventListener("click", closeProductModal);
+        document.getElementById("productModal").addEventListener("click", (e) => {
+          if (e.target.id === "productModal") {
+            closeProductModal();
+          }
+        });
+        document.addEventListener("keydown", (e) => {
+          if (e.key === "Escape") {
+            closeProductModal();
+          }
+        });
+      }
+
+      window.__sollunaApp = {
+        goToPage,
+        openProductModal
+      };
+
+      document.addEventListener("DOMContentLoaded", initApp);
+    })();
+  </script>
+</body>
+</html>
